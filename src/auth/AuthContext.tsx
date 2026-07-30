@@ -93,9 +93,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = useCallback(async (identifier: string, password: string) => {
     setError(null);
+    // Backend login schema is `.xor('username', 'email')`: `username` rejects "@" via
+    // regex, so an email-shaped identifier must go in the `email` field, not `username`.
+    const trimmed = identifier.trim();
+    const body = trimmed.includes("@") ? { email: trimmed, password } : { username: trimmed, password };
     const response = await apiClient<AuthSessionResponse>("auth/login", {
       method: "POST",
-      body: { username: identifier.trim(), password },
+      body,
       skipUnauthorizedHandler: true,
     });
     await storeToken(response.token);

@@ -14,6 +14,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAuth } from "@/auth/AuthContext";
+import { PasswordField } from "@/components/ui/PasswordField";
 import { ApiError } from "@/services/api";
 import { useTheme } from "@/theme/ThemeContext";
 
@@ -52,7 +53,8 @@ export function LoginScreen() {
   return (
     <KeyboardAvoidingView
       style={[styles.container, { backgroundColor: theme.colors.background }]}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 0 : insets.top}
     >
       <ScrollView
         keyboardShouldPersistTaps="handled"
@@ -83,15 +85,9 @@ export function LoginScreen() {
             onChangeText={setIdentifier}
           />
           <Text style={[styles.label, { color: theme.colors.text }]}>{t("auth.password")}</Text>
-          <TextInput
+          <PasswordField
             editable={!submitting}
             placeholder={t("auth.passwordPlaceholder")}
-            placeholderTextColor={theme.colors.textMuted}
-            secureTextEntry
-            style={[
-              styles.input,
-              { color: theme.colors.text, backgroundColor: theme.colors.surface, borderColor: theme.colors.surfaceBorder },
-            ]}
             value={password}
             onChangeText={setPassword}
             onSubmitEditing={() => void handleLogin()}

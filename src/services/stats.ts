@@ -89,8 +89,21 @@ export interface ComparativeResponse {
   };
   categories_comparison: Array<{ category: string; current: number; previous: number; delta_percent: number }>;
 }
-export const fetchComparativeMoM = (p: StatsParams = {}) => get<ComparativeResponse>("comparative-mom", p);
-export const fetchComparativeMoMIncome = (p: StatsParams = {}) => get<ComparativeResponse>("comparative-mom-income", p);
+// Deployed API sends categories_comparison[].current_amount/previous_amount; this
+// interface uses current/previous. Normalize once here rather than at each call site.
+function normalizeComparative(res: ComparativeResponse): ComparativeResponse {
+  return {
+    ...res,
+    categories_comparison: (res.categories_comparison ?? []).map((c: any) => ({
+      category: c.category,
+      current: Number(c.current ?? c.current_amount ?? 0),
+      previous: Number(c.previous ?? c.previous_amount ?? 0),
+      delta_percent: Number(c.delta_percent ?? 0),
+    })),
+  };
+}
+export const fetchComparativeMoM = async (p: StatsParams = {}) => normalizeComparative(await get<ComparativeResponse>("comparative-mom", p));
+export const fetchComparativeMoMIncome = async (p: StatsParams = {}) => normalizeComparative(await get<ComparativeResponse>("comparative-mom-income", p));
 
 // 5) Monthly forecast
 export interface MonthlyForecastResponse {

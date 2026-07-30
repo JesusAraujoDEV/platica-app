@@ -13,8 +13,19 @@ import { useTheme } from "@/theme/ThemeContext";
 
 interface DashboardData { balance: GlobalBalance; budgets: BudgetStatus[]; recent: Transaction[] }
 
+function currentMonthKey(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+}
+
 async function loadDashboard(): Promise<DashboardData> {
-  const [balance, budgets, transactions] = await Promise.all([fetchGlobalBalance(), fetchBudgetsStatus(), fetchTransactions()]);
+  // income/expense on /summary/balance are only scoped to the current month when a
+  // `month` filter is passed — omitting it (as before) returns all-time totals, which
+  // is why the dashboard used to show numbers far larger than the web's monthly view.
+  const month = currentMonthKey();
+  const [balance, budgets, transactions] = await Promise.all([
+    fetchGlobalBalance({ month }), fetchBudgetsStatus(), fetchTransactions(),
+  ]);
   return { balance, budgets, recent: transactions.slice(0, 5) };
 }
 
@@ -24,12 +35,13 @@ export function DashboardScreen() {
   const insets = useSafeAreaInsets();
   const { data, loading, error, reload } = useRemoteData(useCallback(loadDashboard, []));
 
+  // Matches the web dashboard's three cards exactly (Total Balance, Monthly Income,
+  // Monthly Expenses) — no Net Balance card, per the web<->mobile parity rule.
   const metrics: [string, number][] = data
     ? [
         [t("dashboard.accountsTotal"), data.balance.accounts_total_usd],
         [t("dashboard.incomeTotal"), data.balance.income_total_usd],
         [t("dashboard.expenseTotal"), data.balance.expense_total_usd],
-        [t("dashboard.netTotal"), data.balance.net_total_usd],
       ]
     : [];
 
