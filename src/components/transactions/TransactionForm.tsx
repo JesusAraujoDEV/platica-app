@@ -6,7 +6,7 @@ import { FormSheet } from "@/components/ui/FormSheet";
 import { Select } from "@/components/ui/Select";
 import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
 import { TextField } from "@/components/ui/TextField";
-import type { Account } from "@/services/finance";
+import type { Account } from "@/services/accounts";
 import type { Category } from "@/services/categories";
 import {
   createTransaction,

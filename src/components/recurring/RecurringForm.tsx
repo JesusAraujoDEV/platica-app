@@ -8,7 +8,7 @@ import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
 import type { RecurringTransaction } from "@/services/recurring";
 import type { MoneyCurrency } from "@/services/transactions";
 import type { Category } from "@/services/categories";
-import type { Account } from "@/services/finance";
+import type { Account } from "@/services/accounts";
 import { useRecurringForm } from "./useRecurringForm";
 
 interface RecurringFormProps {

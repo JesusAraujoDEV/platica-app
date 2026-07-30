@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Fab } from "@/components/ui/Fab";
 import { RecurringForm } from "@/components/recurring/RecurringForm";
 import { useRemoteData } from "@/hooks/useRemoteData";
-import { fetchAccounts, type Account } from "@/services/finance";
+import { fetchAccounts, type Account } from "@/services/accounts";
 import { fetchCategories, type Category } from "@/services/categories";
 import {
   fetchRecurringTransactions,

@@ -8,7 +8,7 @@ import { RemoteState } from "@/components/RemoteState";
 import { TransactionForm } from "@/components/transactions/TransactionForm";
 import { TransferForm } from "@/components/transactions/TransferForm";
 import { useRemoteData } from "@/hooks/useRemoteData";
-import { fetchAccounts } from "@/services/finance";
+import { fetchAccounts } from "@/services/accounts";
 import { fetchCategories } from "@/services/categories";
 import { confirmTransaction, fetchTransactionsPage, type MoneyCurrency, type Transaction } from "@/services/transactions";
 import { useTheme } from "@/theme/ThemeContext";

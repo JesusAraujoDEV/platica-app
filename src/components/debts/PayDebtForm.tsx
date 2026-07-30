@@ -6,7 +6,7 @@ import { TextField } from "@/components/ui/TextField";
 import { Select } from "@/components/ui/Select";
 import { RemoteState } from "@/components/RemoteState";
 import { useRemoteData } from "@/hooks/useRemoteData";
-import { fetchAccounts } from "@/services/finance";
+import { fetchAccounts } from "@/services/accounts";
 
 export interface PayDebtValues {
   amount: number;

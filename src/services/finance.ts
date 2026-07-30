@@ -1,13 +1,5 @@
 import { apiClient } from "./api";
 
-export interface Account {
-  id: string;
-  name: string;
-  type: string;
-  currency: string;
-  balance: number;
-}
-
 export interface Transaction {
   id: string;
   description: string;
@@ -70,17 +62,6 @@ function mapTransaction(item: Record<string, unknown>): Transaction {
     type: rawType === "income" || rawType === "ingreso" ? "income" : "expense",
     status: item.status == null ? undefined : String(item.status),
   };
-}
-
-export async function fetchAccounts(): Promise<Account[]> {
-  const response = await apiClient<Record<string, unknown>[]>("accounts");
-  return (response || []).map((item) => ({
-    id: String(item.id ?? ""),
-    name: String(item.name ?? ""),
-    type: String(item.type ?? ""),
-    currency: String(item.currency ?? "USD"),
-    balance: Number(item.balance ?? 0),
-  }));
 }
 
 export async function fetchTransactions(): Promise<Transaction[]> {

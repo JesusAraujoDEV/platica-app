@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { FormSheet } from "@/components/ui/FormSheet";
 import { Select } from "@/components/ui/Select";
 import { TextField } from "@/components/ui/TextField";
-import type { Account } from "@/services/finance";
+import type { Account } from "@/services/accounts";
 import { createTransfer } from "@/services/transactions";
 
 const today = () => new Date().toISOString().slice(0, 10);
