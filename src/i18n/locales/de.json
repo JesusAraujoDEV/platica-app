@@ -97,12 +97,28 @@
     "title": "Konten",
     "empty": "Keine Konten registriert",
     "balance": "Saldo",
-    "addAccount": "Konto hinzufügen"
+    "addAccount": "Konto hinzufügen",
+    "accountName": "Name",
+    "newTitle": "Neues Konto",
+    "editTitle": "Konto bearbeiten",
+    "typeEfectivo": "Bargeld",
+    "typeAhorros": "Sparen",
+    "usd": "USD",
+    "ves": "VES",
+    "deleteTitle": "Konto löschen",
+    "deleteMessage": "Dieses Konto löschen?"
   },
   "rates": {
     "title": "Wechselkurse",
     "current": "Aktueller Kurs",
-    "history": "Verlauf"
+    "history": "Verlauf",
+    "calculator": {
+      "title": "Rechner",
+      "amount": "Betrag",
+      "from": "Von",
+      "hint": "Betrag zum Umrechnen eingeben",
+      "loading": "Kurs wird geladen…"
+    }
   },
   "budgets": {
     "title": "Budgets",

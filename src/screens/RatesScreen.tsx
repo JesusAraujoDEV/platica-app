@@ -5,11 +5,12 @@ import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CurrencySwitch } from "@/components/CurrencySwitch";
+import { RateCalculator } from "@/components/RateCalculator";
 import { RemoteState } from "@/components/RemoteState";
 import { useDisplayCurrency } from "@/lib/CurrencyContext";
 import type { DisplayCurrency } from "@/lib/displayCurrency";
 import { useRemoteData } from "@/hooks/useRemoteData";
-import { fetchCurrentRate, fetchRateHistory, type ExchangeRate } from "@/services/rates";
+import { fetchCurrentRate, fetchRateHistory, type ExchangeRate, useCurrentRate } from "@/services/rates";
 import { useTheme } from "@/theme/ThemeContext";
 
 interface RatesData { current: ExchangeRate; history: ExchangeRate[] }
@@ -40,6 +41,7 @@ export function RatesScreen() {
   const insets = useSafeAreaInsets();
   const [selected] = useDisplayCurrency();
   const { data, loading, error, reload } = useRemoteData(useCallback(loadRates, []));
+  const { rate: currentSnapshot } = useCurrentRate();
 
   return (
     <ScrollView
@@ -69,6 +71,7 @@ export function RatesScreen() {
               );
             })}
           </View>
+          <RateCalculator rate={currentSnapshot} />
           <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>{t("rates.history")}</Text>
           <View style={styles.histHead}>
             <Text style={[styles.hDate, { color: theme.colors.textMuted }]}>{t("common.date")}</Text>

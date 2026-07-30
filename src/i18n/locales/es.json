@@ -97,12 +97,28 @@
     "title": "Cuentas",
     "empty": "Sin cuentas registradas",
     "balance": "Balance",
-    "addAccount": "Agregar cuenta"
+    "addAccount": "Agregar cuenta",
+    "accountName": "Nombre",
+    "newTitle": "Nueva cuenta",
+    "editTitle": "Editar cuenta",
+    "typeEfectivo": "Efectivo",
+    "typeAhorros": "Ahorros",
+    "usd": "USD",
+    "ves": "VES",
+    "deleteTitle": "Eliminar cuenta",
+    "deleteMessage": "¿Eliminar esta cuenta?"
   },
   "rates": {
     "title": "Tasas de cambio",
     "current": "Tasa actual",
-    "history": "Historial"
+    "history": "Historial",
+    "calculator": {
+      "title": "Calculadora",
+      "amount": "Monto",
+      "from": "Desde",
+      "hint": "Ingresa un monto para convertir",
+      "loading": "Cargando tasa…"
+    }
   },
   "budgets": {
     "title": "Presupuestos",

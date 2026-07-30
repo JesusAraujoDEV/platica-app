@@ -97,12 +97,28 @@
     "title": "Accounts",
     "empty": "No accounts registered",
     "balance": "Balance",
-    "addAccount": "Add account"
+    "addAccount": "Add account",
+    "accountName": "Name",
+    "newTitle": "New account",
+    "editTitle": "Edit account",
+    "typeEfectivo": "Cash",
+    "typeAhorros": "Savings",
+    "usd": "USD",
+    "ves": "VES",
+    "deleteTitle": "Delete account",
+    "deleteMessage": "Delete this account?"
   },
   "rates": {
     "title": "Exchange rates",
     "current": "Current rate",
-    "history": "History"
+    "history": "History",
+    "calculator": {
+      "title": "Calculator",
+      "amount": "Amount",
+      "from": "From",
+      "hint": "Enter an amount to convert",
+      "loading": "Loading rate…"
+    }
   },
   "budgets": {
     "title": "Budgets",
