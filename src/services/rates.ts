@@ -1,6 +1,7 @@
-import React, { createContext, useContext } from "react";
+import React, { createContext, useContext, useEffect } from "react";
 import { apiClient } from "./api";
 import { useRemoteData } from "@/hooks/useRemoteData";
+import { useAuth } from "@/auth/AuthContext";
 
 export interface ExchangeRate {
   date: string; // YYYY-MM-DD
@@ -61,7 +62,17 @@ interface CurrentRateValue {
 const CurrentRateContext = createContext<CurrentRateValue | null>(null);
 
 export function RateProvider({ children }: { children: React.ReactNode }) {
+  const { status } = useAuth();
   const { data, loading, error, reload } = useRemoteData(fetchCurrentRate);
+
+  // RateProvider mounts before AuthProvider finishes restoring the token from
+  // SecureStore, so its own first fetch can 401 (this endpoint requires auth)
+  // and — with no retry-on-focus — stay null for the rest of the session.
+  // Re-fire once auth is actually confirmed, covering both cold start and login.
+  useEffect(() => {
+    if (status === "authenticated") void reload();
+  }, [status, reload]);
+
   const value: CurrentRateValue = {
     rate: data ? toRateSnapshot(data) : null,
     loading,
