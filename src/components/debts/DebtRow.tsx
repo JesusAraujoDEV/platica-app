@@ -22,9 +22,16 @@ interface DebtRowProps {
   onDelete: (debt: Debt) => void;
 }
 
+// Same formula as the web card (computeDebtProgress): paid / total, clamped to 100.
+function progressOf(debt: Debt): number {
+  if (debt.totalAmount <= 0) return 0;
+  return Math.max(0, Math.min((debt.paidAmount / debt.totalAmount) * 100, 100));
+}
+
 export function DebtRow({ debt, onEdit, onPay, onDelete }: DebtRowProps) {
   const { t } = useTranslation();
   const { theme } = useTheme();
+  const progress = progressOf(debt);
   return (
     <TouchableOpacity activeOpacity={0.8} onPress={() => onEdit(debt)}>
       <Card style={styles.card}>
@@ -33,6 +40,14 @@ export function DebtRow({ debt, onEdit, onPay, onDelete }: DebtRowProps) {
           <DebtAmount amount={debt.remaining} currency={debt.currency} style={[styles.amount, { color: theme.colors.text }]} />
         </View>
         {debt.description ? <Text style={{ color: theme.colors.textMuted }}>{debt.description}</Text> : null}
+        {debt.status !== "paid" ? (
+          <>
+            <View style={[styles.track, { backgroundColor: theme.colors.surfaceBorder }]}>
+              <View style={[styles.fill, { width: `${progress}%`, backgroundColor: theme.colors.primary }]} />
+            </View>
+            <Text style={{ color: theme.colors.textMuted, fontSize: 12 }}>{Math.round(progress)}%</Text>
+          </>
+        ) : null}
         <View style={styles.meta}>
           <Text style={{ color: theme.colors.textMuted }}>
             {debt.dueDate ?? "—"} · {t(`debts.status.${debt.status}`)}
@@ -58,6 +73,8 @@ const styles = StyleSheet.create({
   head: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   contact: { fontSize: 16, fontWeight: "700", flex: 1 },
   amount: { fontSize: 16, fontWeight: "700" },
+  track: { height: 6, borderRadius: 3, overflow: "hidden" },
+  fill: { height: 6, borderRadius: 3 },
   meta: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   actions: { flexDirection: "row", alignItems: "center", gap: 16 },
 });
