@@ -1,5 +1,6 @@
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { useTheme } from "@/theme/ThemeContext";
+import { radius, typography } from "@/theme";
 
 export interface SegmentedOption<T extends string | number> {
   label: string;
@@ -12,22 +13,24 @@ interface SegmentedToggleProps<T extends string | number> {
   onChange: (value: T) => void;
 }
 
+/** The SegmentedControl: iOS grey track with a raised white (dark: grey) selected segment. */
 export function SegmentedToggle<T extends string | number>({ options, value, onChange }: SegmentedToggleProps<T>) {
   const { theme } = useTheme();
+  const selectedBg = theme.mode === "dark" ? theme.colors.textTertiary : theme.colors.surface;
 
   return (
-    <View style={[styles.track, { backgroundColor: theme.colors.surface, borderColor: theme.colors.surfaceBorder }]}>
+    <View style={[styles.track, { backgroundColor: theme.colors.fill }]} accessibilityRole="tablist">
       {options.map((option) => {
         const active = option.value === value;
         return (
           <TouchableOpacity
             key={String(option.value)}
-            style={[styles.pill, active && { backgroundColor: theme.colors.primary }]}
+            style={[styles.segment, active && [styles.raised, { backgroundColor: selectedBg, shadowColor: theme.colors.shadow }]]}
             onPress={() => onChange(option.value)}
-            accessibilityRole="button"
+            accessibilityRole="tab"
             accessibilityState={{ selected: active }}
           >
-            <Text style={[styles.label, { color: active ? theme.colors.primaryForeground : theme.colors.textMuted }]}>
+            <Text style={[typography.footnote, styles.label, { color: theme.colors.text }, active && styles.activeLabel]} numberOfLines={1}>
               {option.label}
             </Text>
           </TouchableOpacity>
@@ -38,7 +41,9 @@ export function SegmentedToggle<T extends string | number>({ options, value, onC
 }
 
 const styles = StyleSheet.create({
-  track: { flexDirection: "row", borderRadius: 10, borderWidth: 1, padding: 3, gap: 3 },
-  pill: { flex: 1, borderRadius: 8, paddingVertical: 10, alignItems: "center", justifyContent: "center" },
-  label: { fontSize: 14, fontWeight: "600" },
+  track: { flexDirection: "row", borderRadius: radius.sm - 1, padding: 2 },
+  segment: { flex: 1, borderRadius: radius.sm - 3, minHeight: 34, paddingHorizontal: 6, alignItems: "center", justifyContent: "center" },
+  raised: { shadowOpacity: 0.12, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
+  label: { fontWeight: "500" },
+  activeLabel: { fontWeight: "600" },
 });

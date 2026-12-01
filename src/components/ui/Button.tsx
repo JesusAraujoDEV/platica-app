@@ -1,70 +1,35 @@
 import { TouchableOpacity, Text, StyleSheet, ActivityIndicator, type TouchableOpacityProps } from "react-native";
 import { useTheme } from "@/theme/ThemeContext";
+import { radius, typography } from "@/theme";
 
 interface ButtonProps extends TouchableOpacityProps {
   title: string;
-  variant?: "primary" | "outline" | "ghost" | "destructive";
+  /** primary = filled accent (the PrimaryButton); tinted = soft accent; plain = text only. */
+  variant?: "primary" | "tinted" | "outline" | "ghost" | "destructive";
   loading?: boolean;
 }
 
+/** iOS-style button: 50pt tall, 12 radius, 17/semibold label. */
 export function Button({ title, variant = "primary", loading, style, disabled, ...props }: ButtonProps) {
   const { theme } = useTheme();
-
-  const backgroundColor = {
-    primary: theme.colors.primary,
-    outline: "transparent",
-    ghost: "transparent",
-    destructive: theme.colors.destructive,
-  }[variant];
-
-  const textColor = {
-    primary: theme.colors.primaryForeground,
-    outline: theme.colors.text,
-    ghost: theme.colors.text,
-    destructive: "#ffffff",
-  }[variant];
-
-  const borderColor = {
-    primary: theme.colors.primary,
-    outline: theme.colors.surfaceBorder,
-    ghost: "transparent",
-    destructive: theme.colors.destructive,
-  }[variant];
+  const c = theme.colors;
+  const bg = { primary: c.primary, tinted: c.fill, outline: "transparent", ghost: "transparent", destructive: c.fill }[variant];
+  const fg = { primary: c.primaryForeground, tinted: c.primary, outline: c.primary, ghost: c.primary, destructive: c.destructive }[variant];
 
   return (
     <TouchableOpacity
-      style={[
-        styles.button,
-        { backgroundColor, borderColor },
-        disabled && styles.disabled,
-        style,
-      ]}
+      style={[styles.button, { backgroundColor: bg }, variant === "outline" && { borderWidth: 1, borderColor: c.surfaceBorder }, disabled && styles.disabled, style]}
       disabled={disabled || loading}
+      activeOpacity={0.7}
+      accessibilityRole="button"
       {...props}
     >
-      {loading ? (
-        <ActivityIndicator size="small" color={textColor} />
-      ) : (
-        <Text style={[styles.text, { color: textColor }]}>{title}</Text>
-      )}
+      {loading ? <ActivityIndicator size="small" color={fg} /> : <Text style={[typography.headline, { color: fg }]}>{title}</Text>}
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  button: {
-    borderRadius: 10,
-    borderWidth: 1,
-    paddingVertical: 14,
-    paddingHorizontal: 20,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  text: {
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  disabled: {
-    opacity: 0.5,
-  },
+  button: { borderRadius: radius.md, minHeight: 50, paddingHorizontal: 20, alignItems: "center", justifyContent: "center" },
+  disabled: { opacity: 0.4 },
 });

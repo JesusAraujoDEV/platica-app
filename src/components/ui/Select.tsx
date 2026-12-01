@@ -23,7 +23,7 @@ export function Select<T extends string | number>({ options, value, onChange, la
   const { theme } = useTheme();
   const [open, setOpen] = useState(false);
   const selected = options.find((o) => o.value === value);
-  const borderColor = error ? theme.colors.destructive : theme.colors.surfaceBorder;
+  const borderColor = error ? theme.colors.destructive : "transparent";
 
   return (
     <View style={styles.container}>
@@ -41,7 +41,7 @@ export function Select<T extends string | number>({ options, value, onChange, la
       {error ? <Text style={[styles.error, { color: theme.colors.destructive }]}>{error}</Text> : null}
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <TouchableOpacity style={styles.backdrop} activeOpacity={1} onPress={() => setOpen(false)}>
+        <TouchableOpacity style={[styles.backdrop, { backgroundColor: theme.colors.backdrop }]} activeOpacity={1} onPress={() => setOpen(false)}>
           <View style={[styles.panel, { backgroundColor: theme.colors.surface, borderColor: theme.colors.surfaceBorder }]}>
             <FlatList
               data={options}
@@ -71,7 +71,7 @@ export function Select<T extends string | number>({ options, value, onChange, la
 
 const styles = StyleSheet.create({
   container: { gap: 6 },
-  label: { fontSize: 13, fontWeight: "600" },
+  label: { fontSize: 13, marginLeft: 16 },
   field: {
     flexDirection: "row",
     alignItems: "center",
@@ -79,12 +79,12 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderWidth: 1,
     paddingVertical: 12,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     minHeight: 48,
   },
   error: { fontSize: 12 },
-  backdrop: { flex: 1, justifyContent: "center", padding: 32, backgroundColor: "rgba(0,0,0,0.5)" },
-  panel: { borderRadius: 12, borderWidth: 1, maxHeight: "70%", overflow: "hidden" },
+  backdrop: { flex: 1, justifyContent: "center", padding: 32 },
+  panel: { borderRadius: 14, borderWidth: 0, maxHeight: "70%", overflow: "hidden" },
   option: {
     flexDirection: "row",
     alignItems: "center",

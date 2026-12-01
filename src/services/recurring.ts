@@ -15,6 +15,8 @@ export interface RecurringTransaction {
   accountId: string;
   currency: MoneyCurrency;
   debtId: string | null;
+  /** gasto/ingreso normalized; fixed payments are the "expense" ones. */
+  type: "income" | "expense";
 }
 
 export interface RecurringCreatePayload {
@@ -88,6 +90,7 @@ function mapRecurring(r: Record<string, unknown>): RecurringTransaction {
     accountId: String(r.accountId ?? r.account_id ?? ""),
     currency,
     debtId: debtId != null ? String(debtId) : null,
+    type: ["ingreso", "income"].includes(String(r.type ?? "").toLowerCase()) ? "income" : "expense",
   };
 }
 

@@ -1,7 +1,8 @@
 import { Modal, View, Text, ScrollView, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "@/theme/ThemeContext";
+import { radius, spacing, typography } from "@/theme";
 
 interface FormSheetProps {
   visible: boolean;
@@ -10,28 +11,27 @@ interface FormSheetProps {
   children: React.ReactNode;
 }
 
-/** Bottom-sheet Modal wrapper for create/edit forms: title bar + close + scrollable body. */
+/** The BottomSheet: RN Modal sliding up, rounded top, grabber, "Cancel" + centered title bar, scrollable body. */
 export function FormSheet({ visible, onClose, title, children }: FormSheetProps) {
+  const { t } = useTranslation();
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <View style={styles.backdrop}>
-        <TouchableOpacity style={styles.dismissArea} activeOpacity={1} onPress={onClose} />
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+      <View style={[styles.backdrop, { backgroundColor: theme.colors.backdrop }]}>
+        <TouchableOpacity style={styles.dismissArea} activeOpacity={1} onPress={onClose} accessibilityLabel={t("common.close")} />
         <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}>
-          <View style={[styles.sheet, { backgroundColor: theme.colors.background, paddingBottom: insets.bottom + 16 }]}>
-            <View style={[styles.header, { borderBottomColor: theme.colors.surfaceBorder }]}>
-              <Text style={[styles.title, { color: theme.colors.text }]}>{title}</Text>
-              <TouchableOpacity onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" hitSlop={12}>
-                <Ionicons name="close" size={24} color={theme.colors.icon} />
+          <View style={[styles.sheet, { backgroundColor: theme.colors.background, paddingBottom: insets.bottom + spacing.lg }]}>
+            <View style={[styles.grabber, { backgroundColor: theme.colors.textTertiary }]} />
+            <View style={styles.header}>
+              <TouchableOpacity onPress={onClose} accessibilityRole="button" hitSlop={12} style={styles.side}>
+                <Text style={[typography.body, { color: theme.colors.primary }]}>{t("common.cancel")}</Text>
               </TouchableOpacity>
+              <Text style={[typography.headline, styles.title, { color: theme.colors.text }]} numberOfLines={1}>{title}</Text>
+              <View style={styles.side} />
             </View>
-            <ScrollView
-              contentContainerStyle={styles.body}
-              keyboardShouldPersistTaps="handled"
-              showsVerticalScrollIndicator={false}
-            >
+            <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
               {children}
             </ScrollView>
           </View>
@@ -42,21 +42,12 @@ export function FormSheet({ visible, onClose, title, children }: FormSheetProps)
 }
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0,0,0,0.5)" },
+  backdrop: { flex: 1, justifyContent: "flex-end" },
   dismissArea: { flex: 1 },
-  sheet: {
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    maxHeight: "88%",
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 20,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-  },
-  title: { fontSize: 18, fontWeight: "700" },
-  body: { padding: 20, gap: 16 },
+  sheet: { borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, maxHeight: "92%" },
+  grabber: { alignSelf: "center", width: 36, height: 5, borderRadius: 3, marginTop: 6, opacity: 0.6 },
+  header: { flexDirection: "row", alignItems: "center", paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.md },
+  side: { width: 80 },
+  title: { flex: 1, textAlign: "center" },
+  body: { padding: spacing.lg, gap: spacing.lg },
 });

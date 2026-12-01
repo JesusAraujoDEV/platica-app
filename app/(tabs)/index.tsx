@@ -1,5 +1,5 @@
-import { DashboardScreen } from "@/screens/DashboardScreen";
+import { HomeScreen } from "@/screens/HomeScreen";
 
-export default function DashboardTab() {
-  return <DashboardScreen />;
+export default function HomeTab() {
+  return <HomeScreen />;
 }

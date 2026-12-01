@@ -1,6 +1,7 @@
 import { View, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/Button";
+import { DateField } from "@/components/ui/DateField";
 import { FormSheet } from "@/components/ui/FormSheet";
 import { TextField } from "@/components/ui/TextField";
 import { Select } from "@/components/ui/Select";
@@ -70,14 +71,7 @@ export function RecurringForm({ visible, onClose, onSaved, categories, accounts,
         onChange={(v) => set("frequency", v)}
         options={FREQUENCIES.map((f) => ({ label: t(`recurring.frequency_${f}`), value: f }))}
       />
-      <TextField
-        label={t("recurring.nextDate")}
-        value={draft.nextDate}
-        onChangeText={(v) => set("nextDate", v)}
-        error={errors.nextDate}
-        placeholder="YYYY-MM-DD"
-        autoCapitalize="none"
-      />
+      <DateField label={t("recurring.nextDate")} value={draft.nextDate} onChange={(v) => set("nextDate", v)} error={errors.nextDate} />
       <Select
         label={t("recurring.executionMode")}
         value={draft.mode}

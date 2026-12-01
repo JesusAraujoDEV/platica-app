@@ -2,17 +2,37 @@ import { colors } from "./colors";
 
 export type ThemeMode = "light" | "dark";
 
+type Palette = keyof typeof colors;
+
 export interface Theme {
   mode: ThemeMode;
   colors: {
+    /** Single accent (buttons, links, income, progress). */
     primary: string;
     primaryForeground: string;
+    /** Secondary text / icon tint on an accent surface. */
+    primaryForegroundSoft: string;
+    /** Faint chip fill on an accent surface. */
+    primaryForegroundFaint: string;
+    /** Modal scrim and shadow color. */
+    backdrop: string;
+    shadow: string;
+    /** Grouped screen background (#F2F2F7 / #000). */
     background: string;
+    /** Inset-grouped cell / card background. */
     surface: string;
+    /** Inputs and nested fills inside a surface. */
+    surfaceAlt: string;
+    /** Hairline separators and input borders. */
     surfaceBorder: string;
+    /** Segmented-control track, progress track, icon chips. */
+    fill: string;
     text: string;
     textMuted: string;
+    textTertiary: string;
     destructive: string;
+    warning: string;
+    success: string;
     icon: string;
     tabBar: string;
     tabBarBorder: string;
@@ -21,42 +41,39 @@ export interface Theme {
   };
 }
 
-export const lightTheme: Theme = {
-  mode: "light",
-  colors: {
-    primary: colors.brand[600],
-    primaryForeground: "#ffffff",
-    background: "#ffffff",
-    surface: "#ffffff",
-    surfaceBorder: colors.neutral[200],
-    text: colors.neutral[900],
-    textMuted: colors.neutral[500],
-    destructive: colors.destructive[600],
-    icon: colors.neutral[600],
-    tabBar: "#ffffff",
-    tabBarBorder: colors.neutral[200],
-    tabBarActive: colors.brand[600],
-    tabBarInactive: colors.neutral[400],
-  },
-};
+function build(mode: ThemeMode): Theme {
+  const pick = (key: Palette) => colors[key][mode];
+  return {
+    mode,
+    colors: {
+      primary: pick("accent"),
+      primaryForeground: "#FFFFFF",
+      primaryForegroundSoft: "rgba(255,255,255,0.8)",
+      primaryForegroundFaint: "rgba(255,255,255,0.18)",
+      backdrop: "rgba(0,0,0,0.4)",
+      shadow: "#000000",
+      background: pick("groupedBackground"),
+      surface: pick("secondaryGroupedBackground"),
+      surfaceAlt: pick("tertiaryGroupedBackground"),
+      surfaceBorder: pick("separator"),
+      fill: pick("fill"),
+      text: pick("label"),
+      textMuted: pick("secondaryLabel"),
+      textTertiary: pick("tertiaryLabel"),
+      destructive: pick("red"),
+      warning: pick("orange"),
+      success: pick("green"),
+      icon: pick("secondaryLabel"),
+      tabBar: pick("secondaryGroupedBackground"),
+      tabBarBorder: pick("separator"),
+      tabBarActive: pick("accent"),
+      tabBarInactive: pick("tertiaryLabel"),
+    },
+  };
+}
 
-export const darkTheme: Theme = {
-  mode: "dark",
-  colors: {
-    primary: colors.brand[400],
-    primaryForeground: colors.neutral[900],
-    background: colors.neutral[950],
-    surface: colors.neutral[900],
-    surfaceBorder: colors.neutral[800],
-    text: colors.neutral[50],
-    textMuted: colors.neutral[400],
-    destructive: colors.destructive[500],
-    icon: colors.neutral[400],
-    tabBar: colors.neutral[900],
-    tabBarBorder: colors.neutral[800],
-    tabBarActive: colors.brand[400],
-    tabBarInactive: colors.neutral[500],
-  },
-};
+export const lightTheme = build("light");
+export const darkTheme = build("dark");
 
 export { colors };
+export { typography, spacing, radius } from "./tokens";

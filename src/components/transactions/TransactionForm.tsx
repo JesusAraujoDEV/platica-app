@@ -6,19 +6,15 @@ import { FormSheet } from "@/components/ui/FormSheet";
 import { Select } from "@/components/ui/Select";
 import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
 import { TextField } from "@/components/ui/TextField";
+import { AmountInput } from "@/components/ui/AmountInput";
+import { DateChips } from "@/components/ui/DateChips";
+import { today } from "@/lib/dates";
+import { currencyLabel } from "@/lib/formatAmount";
+import { parseAmount } from "@/lib/parseAmount";
 import type { Account } from "@/services/accounts";
 import type { Category } from "@/services/categories";
-import {
-  createTransaction,
-  removeTransaction,
-  updateTransaction,
-  type MoneyCurrency,
-  type Transaction,
-  type TransactionType,
-} from "@/services/transactions";
+import { createTransaction, removeTransaction, updateTransaction, type MoneyCurrency, type Transaction, type TransactionType } from "@/services/transactions";
 
-const today = () => new Date().toISOString().slice(0, 10);
-const parseAmount = (s: string) => Number(s.replace(",", "."));
 
 interface Props {
   visible: boolean;
@@ -113,6 +109,12 @@ export function TransactionForm({ visible, onClose, onSaved, accounts, categorie
           { label: t("transactions.expense"), value: "expense" },
         ]}
       />
+      <AmountInput
+        value={amount}
+        onChangeText={setAmount}
+        currency={currencyLabel(accounts.find((a) => a.id === accountId)?.currency ?? "")}
+        accessibilityLabel={t("transactions.amount")}
+      />
       <Select
         label={t("transactions.account")}
         placeholder={t("transactions.selectAccount")}
@@ -127,8 +129,7 @@ export function TransactionForm({ visible, onClose, onSaved, accounts, categorie
         onChange={setCategoryId}
         options={categories.filter((c) => c.type === type).map((c) => ({ label: c.name, value: c.id }))}
       />
-      <TextField label={t("transactions.amount")} keyboardType="decimal-pad" placeholder="0.00" value={amount} onChangeText={setAmount} />
-      <TextField label={t("transactions.date")} placeholder="YYYY-MM-DD" autoCapitalize="none" value={date} onChangeText={setDate} />
+      <DateChips label={t("transactions.date")} value={date} onChange={setDate} />
       <TextField
         label={t("transactions.description")}
         placeholder={t("transactions.descriptionHint")}

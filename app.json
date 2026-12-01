@@ -33,6 +33,13 @@
           "resizeMode": "contain",
           "backgroundColor": "#059669"
         }
+      ],
+      "@react-native-community/datetimepicker",
+      [
+        "expo-notifications",
+        {
+          "color": "#059669"
+        }
       ]
     ],
     "experiments": {

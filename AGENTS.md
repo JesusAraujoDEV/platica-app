@@ -30,9 +30,10 @@ Stack overview and environment setup: [`README.md`](README.md). Mobile-readiness
 |-------|------|
 | Runtime | Expo SDK 57, React Native 0.86, React 19.2, TypeScript 6 (`strict`) |
 | Routing | expo-router 57 (file-based, `app/`), @react-navigation/bottom-tabs |
-| UI | Hand-rolled primitives in `src/components/ui` (Button, Card, Fab, FormSheet, Select, TextField, Money, SegmentedToggle, PasswordField) over React Native core + `StyleSheet`; @expo/vector-icons (Ionicons) |
+| UI | Hand-rolled iOS-style primitives in `src/components/ui` (Screen + LargeTitle, GroupedList, ListRow, Card, Button, SegmentedToggle, AmountInput, FormSheet = bottom sheet, ProgressBar, DateChips + DateField (native calendar via @react-native-community/datetimepicker), Select, TextField, Money, …) over React Native core + `StyleSheet`; @expo/vector-icons (Ionicons) |
 | Animation / gestures | react-native-reanimated 4, react-native-gesture-handler, react-native-worklets |
-| Theming | Own token set — `src/theme/colors.ts` + `ThemeContext` (light/dark following system preference) |
+| Theming | iOS-like token set — `src/theme/colors.ts` (system grouped palette + one accent), `src/theme/tokens.ts` (typography, spacing, radius) + `ThemeContext` (light/dark following system preference) |
+| Reminders | Local notifications only (expo-notifications, Android channel `recordatorios`), rebuilt from Home data on load/foreground — `src/lib/reminders/` |
 | Data / state | React state + `useRemoteData` hook over `src/services/*`; React Context for auth (`src/auth/AuthContext.tsx`) and display currency (`src/lib/CurrencyContext.ts`) |
 | Auth | JWT persisted in expo-secure-store; session shared with the `wallets-backend` API |
 | i18n | i18next + react-i18next (`es`, `en`, `de`), device language via expo-localization |
@@ -70,13 +71,13 @@ Hard-enforced. Refuse to write violating code; refactor instead. Pre-register ge
 ```
 app/                  # expo-router file-based routes (thin)
   (auth)/             # auth group — login
-  (tabs)/             # tab navigation — dashboard, transactions, accounts, profile, more
-  feature/            # secondary features — budgets, categories, debts, rates, stats, subscriptions
+  (tabs)/             # tab navigation — home (index), transactions, goals, debts, profile (Ajustes); accounts is routable but hidden from the bar
+  feature/            # secondary features — budgets, categories, debts, rates, stats, subscriptions, goal/[id]
   _layout.tsx         # root layout (providers, theme)
 src/
   auth/               # AuthContext (session state)
   components/         # feature components + ui/ primitives
-    ui/               # Button, Card, Fab, FormSheet, Select, TextField, ...
+    ui/               # Screen, GroupedList, ListRow, Button, FormSheet, AmountInput, ...
   hooks/              # useAuth, useRemoteData
   i18n/               # i18next config + locales/{es,en,de}.json
   lib/                # currency context and display helpers

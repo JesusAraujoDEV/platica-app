@@ -2,6 +2,7 @@ import { useState } from "react";
 import { View, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/Button";
+import { DateField } from "@/components/ui/DateField";
 import { TextField } from "@/components/ui/TextField";
 import { Select, type SelectOption } from "@/components/ui/Select";
 import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
@@ -81,7 +82,8 @@ export function DebtForm({ categoryOptions, initial, submitting, onSubmit }: Deb
         error={errors.amount}
       />
       {!isEdit && <Select label={t("form.currency")} options={CURRENCIES} value={currency} onChange={setCurrency} />}
-      <TextField label={t("debts.dueDate")} value={dueDate} onChangeText={setDueDate} placeholder="YYYY-MM-DD" autoCapitalize="none" />
+      <DateField label={t("debts.dueDate")} value={dueDate} onChange={setDueDate} />
+      {dueDate ? <Button title={t("debts.clearDueDate")} variant="ghost" onPress={() => setDueDate("")} /> : null}
       <Select
         label={t("form.category")}
         options={categoryOptions}

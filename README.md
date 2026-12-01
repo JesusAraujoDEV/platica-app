@@ -16,10 +16,10 @@ Personal finance mobile app built with Expo (React Native) + TypeScript.
 ```
 app/                  # File-based routes (expo-router)
   (auth)/             # Auth group (login)
-  (tabs)/             # Main tab navigation (dashboard, transactions, accounts, profile)
+  (tabs)/             # Main tab navigation (home, transactions, goals, debts, settings)
   _layout.tsx         # Root layout with ThemeProvider
 src/
-  components/ui/      # Reusable UI primitives (Button, Card)
+  components/ui/      # iOS-style UI primitives (Screen, GroupedList, ListRow, Button, FormSheet, ...)
   hooks/              # Custom hooks (useAuth)
   i18n/               # i18next config + locale JSONs
   screens/            # Screen components

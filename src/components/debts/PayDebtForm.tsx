@@ -1,7 +1,9 @@
 import { useCallback, useState } from "react";
 import { View, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
+import { today } from "@/lib/dates";
 import { Button } from "@/components/ui/Button";
+import { DateChips } from "@/components/ui/DateChips";
 import { TextField } from "@/components/ui/TextField";
 import { Select } from "@/components/ui/Select";
 import { RemoteState } from "@/components/RemoteState";
@@ -19,7 +21,6 @@ interface PayDebtFormProps {
   onSubmit: (values: PayDebtValues) => void;
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
 
 export function PayDebtForm({ submitting, onSubmit }: PayDebtFormProps) {
   const { t } = useTranslation();
@@ -53,7 +54,7 @@ export function PayDebtForm({ submitting, onSubmit }: PayDebtFormProps) {
         placeholder="0.00"
         error={errors.amount}
       />
-      <TextField label={t("form.date")} value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" autoCapitalize="none" />
+      <DateChips label={t("form.date")} value={date} onChange={setDate} />
       <Select
         label={t("form.account")}
         options={accountOptions}

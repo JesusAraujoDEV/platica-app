@@ -4,6 +4,7 @@ import { Stack, router, usePathname, useRootNavigationState, useSegments } from 
 import { StatusBar } from "expo-status-bar";
 import { AuthProvider, useAuth } from "@/auth/AuthContext";
 import { ThemeProvider, useTheme } from "@/theme/ThemeContext";
+import { useNotificationRouting } from "@/hooks/useNotificationRouting";
 import { CurrencyProvider } from "@/lib/CurrencyContext";
 import { RateProvider } from "@/services/rates";
 import "@/i18n";
@@ -17,6 +18,7 @@ function RootNavigator() {
   const pendingPath = useRef<string | null>(null);
   const previousStatus = useRef(status);
   const inAuthGroup = segments[0] === "(auth)";
+  useNotificationRouting(!!rootNavigationState?.key && status === "authenticated" && !inAuthGroup);
 
   useEffect(() => {
     if (!rootNavigationState?.key || status === "loading" || status === "error") return;

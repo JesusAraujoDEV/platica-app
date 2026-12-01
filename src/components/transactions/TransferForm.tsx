@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { today } from "@/lib/dates";
 import { Button } from "@/components/ui/Button";
 import { FormSheet } from "@/components/ui/FormSheet";
 import { Select } from "@/components/ui/Select";
+import { DateChips } from "@/components/ui/DateChips";
 import { TextField } from "@/components/ui/TextField";
 import type { Account } from "@/services/accounts";
 import { createTransfer } from "@/services/transactions";
 
-const today = () => new Date().toISOString().slice(0, 10);
 const parseAmount = (s: string) => Number(s.replace(",", "."));
 
 interface Props {
@@ -87,7 +88,7 @@ export function TransferForm({ visible, onClose, onSaved, accounts }: Props) {
           onChangeText={setDestinationAmount}
         />
       ) : null}
-      <TextField label={t("transactions.date")} placeholder="YYYY-MM-DD" autoCapitalize="none" value={date} onChangeText={setDate} />
+      <DateChips label={t("transactions.date")} value={date} onChange={setDate} />
       <TextField
         label={t("transactions.concept")}
         placeholder={t("transactions.descriptionHint")}
