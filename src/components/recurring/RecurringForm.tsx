@@ -22,7 +22,7 @@ interface RecurringFormProps {
 }
 
 const CURRENCIES: MoneyCurrency[] = ["USD", "EUR", "VES"];
-const FREQUENCIES = ["daily", "weekly", "monthly", "yearly"];
+const FREQUENCIES = ["daily", "weekly", "monthly", "yearly", "once"];
 
 export function RecurringForm({ visible, onClose, onSaved, categories, accounts, editing }: RecurringFormProps) {
   const { t } = useTranslation();

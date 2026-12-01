@@ -103,7 +103,7 @@ export function RecurringScreen() {
                 {categoryName(item.categoryId) ?? "—"} · {accountName(item.accountId) ?? t("recurring.noAccount")}
               </Text>
               <Text style={{ color: theme.colors.textMuted }}>
-                {t(`recurring.frequency_${item.frequency}`)} · {item.next_date} · {item.is_active ? t("recurring.active") : t("recurring.paused")}
+                {t(`recurring.frequency_${item.frequency}`)} · {item.next_date} · {t(item.is_active ? "recurring.active" : item.frequency === "once" ? "recurring.completed" : "recurring.paused")}
               </Text>
             </TouchableOpacity>
             <View style={styles.right}>

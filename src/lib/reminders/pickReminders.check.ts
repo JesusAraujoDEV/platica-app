@@ -23,6 +23,10 @@ const rent = out[1];
 expect(rent.at.getFullYear() === 2026 && rent.at.getMonth() === 11 && rent.at.getDate() === 8 && rent.at.getHours() === 9, "fixed = 2 days before at 09:00 local");
 expect(out[0].url === "/feature/goal/car" && rent.url === "/feature/subscriptions", "tap urls");
 
+// A one-time installment (frequency 'once') is just an active row with a next_date: reminded like any fixed payment.
+const once = pickReminders([{ ...fixed("cuota", "2026-12-07"), frequency: "once" }], [], now);
+expect(once.length === 1 && once[0].at.getDate() === 5 && once[0].at.getHours() === 9, "once = 2 days before at 09:00 local");
+
 const many = pickReminders(Array.from({ length: 60 }, (_, i) => fixed(`f${i}`, "2026-12-20")), [], now);
 expect(many.length === MAX_REMINDERS, "capped");
 
