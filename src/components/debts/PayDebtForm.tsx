@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { accountLabel } from "@/lib/accountLabel";
 import { View, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
 import { today } from "@/lib/dates";
@@ -32,7 +33,7 @@ export function PayDebtForm({ submitting, onSubmit }: PayDebtFormProps) {
 
   if (loading || error) return <RemoteState loading={loading} error={error} onRetry={() => void reload()} />;
 
-  const accountOptions = (accounts ?? []).map((a) => ({ label: `${a.name} · ${a.currency}`, value: a.id }));
+  const accountOptions = (accounts ?? []).map((a) => ({ label: accountLabel(a.name, a.currency), value: a.id }));
 
   function submit() {
     const value = Number(amount);

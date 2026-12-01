@@ -63,7 +63,7 @@ export function RecurringForm({ visible, onClose, onSaved, categories, accounts,
         value={draft.categoryId}
         onChange={(v) => set("categoryId", v)}
         error={errors.category}
-        options={categories.map((c) => ({ label: c.name, value: c.id }))}
+        options={categories.filter((c) => !c.isSystem || c.id === draft.categoryId).map((c) => ({ label: c.name, value: c.id }))}
       />
       <Select
         label={t("recurring.frequency")}

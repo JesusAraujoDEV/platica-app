@@ -27,7 +27,7 @@ export function BudgetsScreen() {
   const fail = (e: unknown) => Alert.alert(t("common.error"), e instanceof Error ? e.message : String(e));
 
   const categoryOptions = useMemo(
-    () => (categories ?? []).filter((c) => c.type === "expense").map((c) => ({ label: c.name, value: c.id })),
+    () => (categories ?? []).filter((c) => c.type === "expense" && !c.isSystem).map((c) => ({ label: c.name, value: c.id })),
     [categories],
   );
 

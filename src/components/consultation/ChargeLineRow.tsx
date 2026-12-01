@@ -1,4 +1,5 @@
 import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { accountLabel } from "@/lib/accountLabel";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { AmountInput } from "@/components/ui/AmountInput";
@@ -43,7 +44,7 @@ export function ChargeLineRow({ line, accounts, canRemove, onChange, onRemove }:
         placeholder={t("charge.selectAccount")}
         value={line.accountId}
         onChange={(accountId) => onChange(line.key, { accountId })}
-        options={accounts.map((a) => ({ label: `${a.name} · ${currencyLabel(a.currency)}`, value: a.id }))}
+        options={accounts.map((a) => ({ label: accountLabel(a.name, currencyLabel(a.currency)), value: a.id }))}
       />
     </View>
   );

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { accountLabel } from "@/lib/accountLabel";
 import { useTranslation } from "react-i18next";
 import { today } from "@/lib/dates";
 import { Button } from "@/components/ui/Button";
@@ -44,7 +45,7 @@ export function TransferForm({ visible, onClose, onSaved, accounts }: Props) {
   const to = accounts.find((a) => a.id === toId);
   // Cross-currency legs need the amount actually received in the destination account.
   const crossCurrency = Boolean(from && to && from.currency !== to.currency);
-  const options = accounts.map((a) => ({ label: `${a.name} · ${a.currency}`, value: a.id }));
+  const options = accounts.map((a) => ({ label: accountLabel(a.name, a.currency), value: a.id }));
 
   async function submit() {
     const value = parseAmount(amount);

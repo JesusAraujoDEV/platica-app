@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { accountLabel } from "@/lib/accountLabel";
 import { Alert } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/Button";
@@ -120,14 +121,14 @@ export function TransactionForm({ visible, onClose, onSaved, accounts, categorie
         placeholder={t("transactions.selectAccount")}
         value={accountId}
         onChange={setAccountId}
-        options={accounts.map((a) => ({ label: `${a.name} · ${a.currency}`, value: a.id }))}
+        options={accounts.map((a) => ({ label: accountLabel(a.name, a.currency), value: a.id }))}
       />
       <Select
         label={t("transactions.category")}
         placeholder={t("transactions.selectCategory")}
         value={categoryId}
         onChange={setCategoryId}
-        options={categories.filter((c) => c.type === type).map((c) => ({ label: c.name, value: c.id }))}
+        options={categories.filter((c) => c.type === type && (!c.isSystem || c.id === categoryId)).map((c) => ({ label: c.name, value: c.id }))}
       />
       <DateChips label={t("transactions.date")} value={date} onChange={setDate} />
       <TextField

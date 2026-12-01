@@ -26,7 +26,7 @@ export function FormSheet({ visible, onClose, title, children }: FormSheetProps)
             <View style={[styles.grabber, { backgroundColor: theme.colors.textTertiary }]} />
             <View style={styles.header}>
               <TouchableOpacity onPress={onClose} accessibilityRole="button" hitSlop={12} style={styles.side}>
-                <Text style={[typography.body, { color: theme.colors.primary }]}>{t("common.cancel")}</Text>
+                <Text style={[typography.body, { color: theme.colors.primary }]} numberOfLines={1}>{t("common.cancel")}</Text>
               </TouchableOpacity>
               <Text style={[typography.headline, styles.title, { color: theme.colors.text }]} numberOfLines={1}>{title}</Text>
               <View style={styles.side} />
@@ -47,7 +47,8 @@ const styles = StyleSheet.create({
   sheet: { borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, maxHeight: "92%" },
   grabber: { alignSelf: "center", width: 36, height: 5, borderRadius: 3, marginTop: 6, opacity: 0.6 },
   header: { flexDirection: "row", alignItems: "center", paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.md },
-  side: { width: 80 },
-  title: { flex: 1, textAlign: "center" },
+  // Sides size to the Cancel label and never shrink; the title takes what's left and ellipsizes.
+  side: { minWidth: 80, flexShrink: 0 },
+  title: { flex: 1, minWidth: 0, textAlign: "center", marginHorizontal: spacing.sm },
   body: { padding: spacing.lg, gap: spacing.lg },
 });

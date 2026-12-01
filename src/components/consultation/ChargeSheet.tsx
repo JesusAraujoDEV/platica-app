@@ -31,7 +31,7 @@ export function ChargeSheet({ visible, onClose, onSaved, accounts, categories }:
   const form = useChargeForm(accounts);
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const incomeOptions = useMemo(() => categories.filter((c) => c.type === "income").map((c) => ({ label: c.name, value: c.id })), [categories]);
+  const incomeOptions = useMemo(() => categories.filter((c) => c.type === "income" && !c.isSystem).map((c) => ({ label: c.name, value: c.id })), [categories]);
 
   useEffect(() => { if (visible) setCategoryId((id) => id ?? defaultCategory(categories)); }, [visible, categories]);
 

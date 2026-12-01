@@ -10,6 +10,8 @@ export interface Category {
   color: string;
   colorName: string;
   groupId: number | null;
+  /** Backend-owned (transfers, balance adjustments, fees): never offered in pickers. */
+  isSystem: boolean;
 }
 
 export interface CategoryUpsertPayload {
@@ -32,6 +34,7 @@ function mapCategory(c: Record<string, unknown>): Category {
     color: String(c.color ?? ""),
     colorName: String(c.colorName ?? ""),
     groupId: groupId != null ? Number(groupId) : null,
+    isSystem: Boolean(c.isSystem ?? c.is_system),
   };
 }
 

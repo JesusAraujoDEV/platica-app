@@ -34,7 +34,7 @@ export function DebtsScreen() {
   const [payTarget, setPayTarget] = useState<Debt | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const fail = (e: unknown) => Alert.alert(t("common.error"), e instanceof Error ? e.message : String(e));
-  const categoryOptions = useMemo(() => (categories ?? []).map((c) => ({ label: c.name, value: c.id })), [categories]);
+  const categoryOptions = useMemo(() => (categories ?? []).filter((c) => !c.isSystem).map((c) => ({ label: c.name, value: c.id })), [categories]);
   const list = (data ?? []).filter((d) => d.type === side);
   const open = (debt: Debt | null) => { setEditing(debt); setFormOpen(true); };
 
