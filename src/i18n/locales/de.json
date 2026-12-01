@@ -291,7 +291,11 @@
     "required": "Benutzername und Passwort eingeben.",
     "invalidCredentials": "Ungültige Anmeldedaten.",
     "loginError": "Anmeldung fehlgeschlagen.",
-    "googlePending": "Google-Anmeldung wird nach Konfiguration der nativen Client-IDs aktiviert; Authentifizierung wird nicht mehr umgangen.",
+    "google": "Weiter mit Google",
+    "googleRejected": "Google konnte dein Konto nicht bestätigen. Bitte versuche es erneut.",
+    "googleNotConfigured": "Die Google-Anmeldung ist in dieser App-Version nicht eingerichtet.",
+    "googlePlayServices": "Für die Google-Anmeldung brauchst du aktuelle Google Play-Dienste.",
+    "googleError": "Anmeldung mit Google fehlgeschlagen.",
     "showPassword": "Passwort anzeigen",
     "hidePassword": "Passwort verbergen"
   },

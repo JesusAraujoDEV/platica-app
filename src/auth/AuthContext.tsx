@@ -16,6 +16,7 @@ interface AuthContextValue {
   user: AuthUser | null;
   error: string | null;
   login: (identifier: string, password: string) => Promise<void>;
+  loginWithGoogle: (idToken: string) => Promise<void>;
   logout: () => Promise<void>;
   retry: () => Promise<void>;
 }
@@ -91,13 +92,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => setUnauthorizedHandler(null);
   }, [clearLocalSession]);
 
-  const login = useCallback(async (identifier: string, password: string) => {
+  const startSession = useCallback(async (path: string, body: object) => {
     setError(null);
-    // Backend login schema is `.xor('username', 'email')`: `username` rejects "@" via
-    // regex, so an email-shaped identifier must go in the `email` field, not `username`.
-    const trimmed = identifier.trim();
-    const body = trimmed.includes("@") ? { email: trimmed, password } : { username: trimmed, password };
-    const response = await apiClient<AuthSessionResponse>("auth/login", {
+    const response = await apiClient<AuthSessionResponse>(path, {
       method: "POST",
       body,
       skipUnauthorizedHandler: true,
@@ -106,6 +103,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(response.user);
     setStatus("authenticated");
   }, []);
+
+  const login = useCallback((identifier: string, password: string) => {
+    // Backend login schema is `.xor('username', 'email')`: `username` rejects "@" via
+    // regex, so an email-shaped identifier must go in the `email` field, not `username`.
+    const trimmed = identifier.trim();
+    const body = trimmed.includes("@") ? { email: trimmed, password } : { username: trimmed, password };
+    return startSession("auth/login", body);
+  }, [startSession]);
+
+  const loginWithGoogle = useCallback(
+    (idToken: string) => startSession("auth/google-login", { token: idToken }),
+    [startSession],
+  );
 
   const logout = useCallback(async () => {
     try {
@@ -118,8 +128,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [clearLocalSession]);
 
   const value = useMemo(
-    () => ({ status, user, error, login, logout, retry: restoreSession }),
-    [status, user, error, login, logout, restoreSession],
+    () => ({ status, user, error, login, loginWithGoogle, logout, retry: restoreSession }),
+    [status, user, error, login, loginWithGoogle, logout, restoreSession],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

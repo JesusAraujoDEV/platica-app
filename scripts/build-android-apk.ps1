@@ -1,6 +1,10 @@
 param(
   [string]$WorktreePath = "C:\platica-apk-build",
   [string]$ApiUrl = "https://wallets.irissoftware.lat/api",
+  # Client ID web de Google (público, no es secreto): el backend valida el ID token contra él.
+  [string]$GoogleClientId = "146474475445-kel0gks55d5f2etm8avg7hi7mv8bvu1t.apps.googleusercontent.com",
+  # Llave de firma propia, fuera del repo. Si se pierde, la app no se puede actualizar (hay que reinstalar).
+  [string]$KeystoreProperties = "$env:USERPROFILE\.platica\keystore.properties",
   [string]$JavaHome = "$env:ProgramFiles\Android\Android Studio\jbr",
   [string]$AndroidSdk = "$env:LOCALAPPDATA\Android\Sdk"
 )
@@ -12,6 +16,8 @@ if (git status --porcelain) { throw "El repositorio debe estar limpio para que e
 if (Test-Path $WorktreePath) { throw "La ruta temporal ya existe: $WorktreePath. Elimínala o usa -WorktreePath con otra ruta corta." }
 if (-not (Test-Path "$JavaHome\bin\java.exe")) { throw "No se encontró un JDK compatible en $JavaHome." }
 if (-not (Test-Path $AndroidSdk)) { throw "No se encontró Android SDK en $AndroidSdk." }
+if (-not (Test-Path $KeystoreProperties)) { throw "No se encontró $KeystoreProperties (llave de firma). No se firma con la llave debug pública." }
+$signing = ConvertFrom-StringData (Get-Content $KeystoreProperties -Raw)
 
 $version = (Get-Content "$repoRoot\package.json" | ConvertFrom-Json).version
 $artifactDirectory = "$repoRoot\artifacts"
@@ -32,6 +38,7 @@ try {
   $env:ANDROID_SDK_ROOT = $AndroidSdk
   $env:NODE_ENV = "production"
   $env:EXPO_PUBLIC_API_URL = $ApiUrl
+  $env:EXPO_PUBLIC_GOOGLE_CLIENT_ID = $GoogleClientId
   $env:Path = "$JavaHome\bin;$AndroidSdk\platform-tools;$env:Path"
 
   npx expo install --check --npm
@@ -46,7 +53,12 @@ try {
   (Get-Content $gradleProps) -replace '^org\.gradle\.jvmargs=.*', 'org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m' | Set-Content $gradleProps -Encoding ascii
 
   Push-Location "$WorktreePath\android"
-  .\gradlew.bat :app:assembleRelease --no-daemon --console=plain
+  # Firma con la llave propia sin tocar build.gradle (que prebuild regenera y firma con debug).
+  .\gradlew.bat :app:assembleRelease --no-daemon --console=plain `
+    "-Pandroid.injected.signing.store.file=$($signing.storeFile)" `
+    "-Pandroid.injected.signing.store.password=$($signing.storePassword)" `
+    "-Pandroid.injected.signing.key.alias=$($signing.keyAlias)" `
+    "-Pandroid.injected.signing.key.password=$($signing.keyPassword)"
   if ($LASTEXITCODE -ne 0) { throw "Gradle assembleRelease falló." }
   Pop-Location
 

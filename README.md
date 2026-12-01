@@ -40,4 +40,4 @@ Scan the QR code with Expo Go (Android) or the Camera app (iOS).
 
 Copy `.env.example` to `.env` and configure:
 - `EXPO_PUBLIC_API_URL` — backend API base URL
-- `EXPO_PUBLIC_GOOGLE_CLIENT_ID` — Google OAuth client ID
+- `EXPO_PUBLIC_GOOGLE_CLIENT_ID` — Google OAuth **web** client ID (same as `wallets-frontend`; the backend verifies the ID token against it). Google sign-in uses a native module, so it needs a dev/release build, not Expo Go; on Android the APK's signing SHA-1 must be registered as an Android OAuth client for `com.platica.app`.

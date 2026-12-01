@@ -291,7 +291,11 @@
     "required": "Completa usuario y contraseña.",
     "invalidCredentials": "Credenciales inválidas.",
     "loginError": "No se pudo iniciar sesión.",
-    "googlePending": "El acceso de Google se habilitará cuando estén configurados los identificadores nativos; ya no permite entrar sin autenticar.",
+    "google": "Continuar con Google",
+    "googleRejected": "Google no pudo validar tu cuenta. Inténtalo de nuevo.",
+    "googleNotConfigured": "El acceso con Google no está configurado en esta versión de la app.",
+    "googlePlayServices": "Necesitas Google Play Services actualizado para entrar con Google.",
+    "googleError": "No se pudo iniciar sesión con Google.",
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña"
   },

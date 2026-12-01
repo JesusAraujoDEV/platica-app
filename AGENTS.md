@@ -35,7 +35,7 @@ Stack overview and environment setup: [`README.md`](README.md). Mobile-readiness
 | Theming | iOS-like token set — `src/theme/colors.ts` (system grouped palette + one accent), `src/theme/tokens.ts` (typography, spacing, radius) + `ThemeContext` (light/dark following system preference) |
 | Reminders | Local notifications only (expo-notifications, Android channel `recordatorios`), rebuilt from Home data on load/foreground — `src/lib/reminders/` |
 | Data / state | React state + `useRemoteData` hook over `src/services/*`; React Context for auth (`src/auth/AuthContext.tsx`) and display currency (`src/lib/CurrencyContext.ts`) |
-| Auth | JWT persisted in expo-secure-store; session shared with the `wallets-backend` API |
+| Auth | JWT persisted in expo-secure-store; session shared with the `wallets-backend` API. Google sign-in via @react-native-google-signin/google-signin (original API, web client ID as `webClientId`, no config plugin while Android-only) |
 | i18n | i18next + react-i18next (`es`, `en`, `de`), device language via expo-localization |
 | Web target | react-native-web (Expo web build) |
 

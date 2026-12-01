@@ -291,7 +291,11 @@
     "required": "Enter your username and password.",
     "invalidCredentials": "Invalid credentials.",
     "loginError": "Unable to log in.",
-    "googlePending": "Google sign-in will be enabled after native client IDs are configured; it no longer bypasses authentication.",
+    "google": "Continue with Google",
+    "googleRejected": "Google could not verify your account. Please try again.",
+    "googleNotConfigured": "Google sign-in is not configured in this build of the app.",
+    "googlePlayServices": "You need an up-to-date Google Play Services to sign in with Google.",
+    "googleError": "Could not sign in with Google.",
     "showPassword": "Show password",
     "hidePassword": "Hide password"
   },

@@ -14,7 +14,9 @@ import {
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAuth } from "@/auth/AuthContext";
+import { Button } from "@/components/ui/Button";
 import { PasswordField } from "@/components/ui/PasswordField";
+import { useGoogleLogin } from "@/hooks/useGoogleLogin";
 import { ApiError } from "@/services/api";
 import { useTheme } from "@/theme/ThemeContext";
 
@@ -27,6 +29,8 @@ export function LoginScreen() {
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const google = useGoogleLogin(setError);
+  const busy = submitting || google.busy;
 
   const handleLogin = async () => {
     if (!identifier.trim() || !password) {
@@ -74,7 +78,7 @@ export function LoginScreen() {
           <TextInput
             autoCapitalize="none"
             autoCorrect={false}
-            editable={!submitting}
+            editable={!busy}
             placeholder={t("auth.identifierPlaceholder")}
             placeholderTextColor={theme.colors.textMuted}
             style={[
@@ -86,7 +90,7 @@ export function LoginScreen() {
           />
           <Text style={[styles.label, { color: theme.colors.text }]}>{t("auth.password")}</Text>
           <PasswordField
-            editable={!submitting}
+            editable={!busy}
             placeholder={t("auth.passwordPlaceholder")}
             value={password}
             onChangeText={setPassword}
@@ -94,8 +98,8 @@ export function LoginScreen() {
           />
           {error ? <Text style={[styles.error, { color: theme.colors.destructive }]}>{error}</Text> : null}
           <TouchableOpacity
-            disabled={submitting}
-            style={[styles.loginButton, { backgroundColor: theme.colors.primary, opacity: submitting ? 0.7 : 1 }]}
+            disabled={busy}
+            style={[styles.loginButton, { backgroundColor: theme.colors.primary, opacity: busy ? 0.7 : 1 }]}
             onPress={() => void handleLogin()}
           >
             {submitting ? (
@@ -104,7 +108,14 @@ export function LoginScreen() {
               <Text style={[styles.loginText, { color: theme.colors.primaryForeground }]}>{t("auth.login")}</Text>
             )}
           </TouchableOpacity>
-          <Text style={[styles.note, { color: theme.colors.textMuted }]}>{t("auth.googlePending")}</Text>
+          <Button
+            variant="outline"
+            title={t("auth.google")}
+            loading={google.busy}
+            disabled={submitting}
+            style={styles.googleButton}
+            onPress={() => void google.signIn()}
+          />
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -124,5 +135,5 @@ const styles = StyleSheet.create({
   error: { marginBottom: 12, lineHeight: 20 },
   loginButton: { minHeight: 52, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   loginText: { fontSize: 16, fontWeight: "700" },
-  note: { fontSize: 12, textAlign: "center", marginTop: 16, lineHeight: 18 },
+  googleButton: { marginTop: 12 },
 });
