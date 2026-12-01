@@ -41,6 +41,10 @@ try {
   npx expo prebuild --platform android --clean --no-install
   if ($LASTEXITCODE -ne 0) { throw "Expo prebuild falló." }
 
+  # El template de Expo limita Metaspace a 512m; con expo-notifications y datetimepicker Gradle se queda sin memoria.
+  $gradleProps = "$WorktreePath\android\gradle.properties"
+  (Get-Content $gradleProps) -replace '^org\.gradle\.jvmargs=.*', 'org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m' | Set-Content $gradleProps -Encoding ascii
+
   Push-Location "$WorktreePath\android"
   .\gradlew.bat :app:assembleRelease --no-daemon --console=plain
   if ($LASTEXITCODE -ne 0) { throw "Gradle assembleRelease falló." }
