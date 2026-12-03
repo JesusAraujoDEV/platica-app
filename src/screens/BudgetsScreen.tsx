@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 import { Alert, FlatList, RefreshControl, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
@@ -25,11 +25,6 @@ export function BudgetsScreen() {
   const [editing, setEditing] = useState<BudgetStatus | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const fail = (e: unknown) => Alert.alert(t("common.error"), e instanceof Error ? e.message : String(e));
-
-  const categoryOptions = useMemo(
-    () => (categories ?? []).filter((c) => c.type === "expense" && !c.isSystem).map((c) => ({ label: c.name, value: c.id })),
-    [categories],
-  );
 
   const open = (item: BudgetStatus | null) => {
     setEditing(item);
@@ -101,7 +96,7 @@ export function BudgetsScreen() {
       />
       <Fab onPress={() => open(null)} />
       <FormSheet visible={formOpen} onClose={() => setFormOpen(false)} title={editing ? t("budgets.editTitle") : t("budgets.newTitle")}>
-        <BudgetForm key={editing?.id ?? "new"} categoryOptions={categoryOptions} initial={editing} submitting={submitting} onSubmit={submit} />
+        <BudgetForm key={editing?.id ?? "new"} categories={categories ?? []} initial={editing} submitting={submitting} onSubmit={submit} />
       </FormSheet>
     </View>
   );

@@ -15,11 +15,13 @@ interface SelectProps<T extends string | number> {
   label?: string;
   placeholder?: string;
   error?: string | null;
+  /** Extra action row at the end of the option list (e.g. "+ New category"). */
+  footer?: { label: string; onPress: () => void };
 }
 
 // RN has no native <select>; this opens a Modal option list. Generic over the
 // option value type so callers keep their id typing (string or number).
-export function Select<T extends string | number>({ options, value, onChange, label, placeholder = "Selecciona una opción", error }: SelectProps<T>) {
+export function Select<T extends string | number>({ options, value, onChange, label, placeholder = "Selecciona una opción", error, footer }: SelectProps<T>) {
   const { theme } = useTheme();
   const [open, setOpen] = useState(false);
   const selected = options.find((o) => o.value === value);
@@ -61,6 +63,20 @@ export function Select<T extends string | number>({ options, value, onChange, la
                   </TouchableOpacity>
                 );
               }}
+              ListFooterComponent={
+                footer ? (
+                  <TouchableOpacity
+                    style={styles.option}
+                    accessibilityRole="button"
+                    onPress={() => {
+                      setOpen(false);
+                      footer.onPress();
+                    }}
+                  >
+                    <Text style={{ color: theme.colors.primary, fontSize: 16, fontWeight: "600" }}>{footer.label}</Text>
+                  </TouchableOpacity>
+                ) : null
+              }
             />
           </View>
         </TouchableOpacity>

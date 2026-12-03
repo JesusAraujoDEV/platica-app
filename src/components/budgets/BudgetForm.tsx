@@ -4,16 +4,18 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { Select, type SelectOption } from "@/components/ui/Select";
+import { CategorySelect } from "@/components/categories/CategorySelect";
+import type { Category } from "@/services/categories";
 import type { BudgetPeriod, BudgetStatus, BudgetUpsertPayload, RateSource } from "@/services/budgets";
 
 interface BudgetFormProps {
-  categoryOptions: SelectOption<string>[];
+  categories: Category[];
   initial?: BudgetStatus | null;
   submitting?: boolean;
   onSubmit: (payload: BudgetUpsertPayload) => void;
 }
 
-export function BudgetForm({ categoryOptions, initial, submitting, onSubmit }: BudgetFormProps) {
+export function BudgetForm({ categories, initial, submitting, onSubmit }: BudgetFormProps) {
   const { t } = useTranslation();
   const [categoryId, setCategoryId] = useState<string | null>(initial?.category.id ?? null);
   const [amount, setAmount] = useState(initial ? String(initial.budgeted) : "");
@@ -45,9 +47,10 @@ export function BudgetForm({ categoryOptions, initial, submitting, onSubmit }: B
 
   return (
     <View style={styles.form}>
-      <Select
+      <CategorySelect
         label={t("form.category")}
-        options={categoryOptions}
+        categories={categories}
+        type="expense"
         value={categoryId}
         onChange={setCategoryId}
         placeholder={t("form.selectOption")}

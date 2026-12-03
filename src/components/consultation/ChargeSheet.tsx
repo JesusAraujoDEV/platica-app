@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Alert, StyleSheet, Text } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/Button";
 import { FormSheet } from "@/components/ui/FormSheet";
-import { Select } from "@/components/ui/Select";
+import { CategorySelect } from "@/components/categories/CategorySelect";
 import { TextField } from "@/components/ui/TextField";
 import { DateChips } from "@/components/ui/DateChips";
 import { useChargeForm } from "@/hooks/useChargeForm";
@@ -31,7 +31,6 @@ export function ChargeSheet({ visible, onClose, onSaved, accounts, categories }:
   const form = useChargeForm(accounts);
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const incomeOptions = useMemo(() => categories.filter((c) => c.type === "income" && !c.isSystem).map((c) => ({ label: c.name, value: c.id })), [categories]);
 
   useEffect(() => { if (visible) setCategoryId((id) => id ?? defaultCategory(categories)); }, [visible, categories]);
 
@@ -63,7 +62,7 @@ export function ChargeSheet({ visible, onClose, onSaved, accounts, categories }:
       <Button title={t("charge.addLine")} variant="tinted" onPress={form.addLine} />
       <DateChips label={t("charge.date")} value={form.date} onChange={form.setDate} />
       <TextField label={t("charge.note")} placeholder={t("charge.noteHint")} value={form.note} onChangeText={form.setNote} />
-      <Select label={t("charge.category")} value={categoryId} onChange={setCategoryId} options={incomeOptions} placeholder={t("transactions.selectCategory")} />
+      <CategorySelect label={t("charge.category")} value={categoryId} onChange={setCategoryId} categories={categories} type="income" placeholder={t("transactions.selectCategory")} />
       {error ? <Text style={[typography.footnote, { color: theme.colors.destructive }]}>{error}</Text> : null}
       <Button title={t("charge.save")} onPress={() => void save()} loading={form.busy} />
     </FormSheet>

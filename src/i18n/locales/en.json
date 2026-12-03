@@ -178,6 +178,7 @@
     "clearDueDate": "Remove date"
   },
   "categories": {
+    "quickAdd": "+ New category",
     "title": "Categories",
     "empty": "No categories yet",
     "newTitle": "New category",

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { View, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/Button";
@@ -6,6 +7,7 @@ import { FormSheet } from "@/components/ui/FormSheet";
 import { TextField } from "@/components/ui/TextField";
 import { Select } from "@/components/ui/Select";
 import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
+import { CategorySelect } from "@/components/categories/CategorySelect";
 import type { RecurringTransaction } from "@/services/recurring";
 import type { MoneyCurrency } from "@/services/transactions";
 import type { Category } from "@/services/categories";
@@ -26,7 +28,9 @@ const FREQUENCIES = ["daily", "weekly", "monthly", "yearly", "once"];
 
 export function RecurringForm({ visible, onClose, onSaved, categories, accounts, editing }: RecurringFormProps) {
   const { t } = useTranslation();
-  const { draft, set, errors, saving, submit, confirmDelete } = useRecurringForm(editing, categories, onSaved, onClose);
+  // Inline-created categories join the list so saveDraft can resolve their type.
+  const [created, setCreated] = useState<Category[]>([]);
+  const { draft, set, errors, saving, submit, confirmDelete } = useRecurringForm(editing, [...categories, ...created], onSaved, onClose);
 
   return (
     <FormSheet visible={visible} onClose={onClose} title={editing ? t("recurring.editTitle") : t("recurring.newTitle")}>
@@ -58,12 +62,13 @@ export function RecurringForm({ visible, onClose, onSaved, categories, accounts,
         placeholder={t("recurring.noAccount")}
         options={accounts.map((a) => ({ label: a.name, value: a.id }))}
       />
-      <Select
+      <CategorySelect
         label={t("recurring.category")}
         value={draft.categoryId}
         onChange={(v) => set("categoryId", v)}
         error={errors.category}
-        options={categories.filter((c) => !c.isSystem || c.id === draft.categoryId).map((c) => ({ label: c.name, value: c.id }))}
+        categories={categories}
+        onCreated={(c) => setCreated((prev) => [...prev, c])}
       />
       <Select
         label={t("recurring.frequency")}

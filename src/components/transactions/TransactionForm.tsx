@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/Button";
 import { FormSheet } from "@/components/ui/FormSheet";
 import { Select } from "@/components/ui/Select";
+import { CategorySelect } from "@/components/categories/CategorySelect";
 import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
 import { TextField } from "@/components/ui/TextField";
 import { AmountInput } from "@/components/ui/AmountInput";
@@ -123,12 +124,13 @@ export function TransactionForm({ visible, onClose, onSaved, accounts, categorie
         onChange={setAccountId}
         options={accounts.map((a) => ({ label: accountLabel(a.name, a.currency), value: a.id }))}
       />
-      <Select
+      <CategorySelect
         label={t("transactions.category")}
         placeholder={t("transactions.selectCategory")}
         value={categoryId}
         onChange={setCategoryId}
-        options={categories.filter((c) => c.type === type && (!c.isSystem || c.id === categoryId)).map((c) => ({ label: c.name, value: c.id }))}
+        categories={categories}
+        type={type}
       />
       <DateChips label={t("transactions.date")} value={date} onChange={setDate} />
       <TextField
